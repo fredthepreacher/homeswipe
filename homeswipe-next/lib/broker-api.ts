@@ -1,3 +1,4 @@
+import {roleQuery} from "./executive-client";
 const BASE = "/api";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -11,7 +12,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const brokerApi = {
-  getListings: () => request<any[]>("/broker/listings"),
+  getListings: () => request<any[]>("/broker/listings"+roleQuery()),
 
   createListing: (data: {
     price: number;
@@ -34,5 +35,5 @@ export const brokerApi = {
   deleteListing: (id: number) =>
     request<{ success: boolean }>(`/broker/listings/${id}`, { method: "DELETE" }),
 
-  getInquiries: () => request<any[]>("/broker/inquiries"),
+  getInquiries: () => request<any[]>("/broker/inquiries"+roleQuery()),
 };

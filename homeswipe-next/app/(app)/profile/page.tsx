@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useUser, useClerk } from "@clerk/nextjs";
+import { useClerk } from "@clerk/nextjs";
 import {
   Settings, Bell, Shield, CircleHelp, LogOut, ChevronRight,
   Home, Pencil, DollarSign, MapPin, Clock, Bed, Star, Plus,
@@ -10,7 +10,6 @@ import {
 import { preferencesApi, type BuyerPreferences, formatBudget, formatTimeline, formatBedrooms, activeAmenities } from "@/lib/preferences-api";
 
 export default function Profile() {
-  const { user } = useUser();
   const { signOut } = useClerk();
   const router = useRouter();
   const [prefs, setPrefs] = useState<BuyerPreferences | null>(null);
@@ -30,8 +29,8 @@ export default function Profile() {
     { icon: CircleHelp, label: "Help & Support" },
   ];
 
-  const name = user?.fullName ?? user?.username ?? "User";
-  const contact = user?.primaryEmailAddress?.emailAddress ?? user?.primaryPhoneNumber?.phoneNumber ?? "";
+  const name = "Jamie Sample";
+  const contact = "jamie@example.test";
   const initials = name
     ? name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
     : "?";

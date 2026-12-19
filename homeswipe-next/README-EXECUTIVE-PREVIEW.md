@@ -1,0 +1,3 @@
+# HomeSwipe executive preview
+
+This branch is isolated from main. All API routes use fictional fixtures; database access is disabled. Do not merge into production. Set EXECUTIVE_PREVIEW_EMAILS in a branch-scoped Preview environment variable, with comma-separated verified primary Clerk email addresses. Without configuration the middleware denies access. Mock admin rights exist only in the demo. Swipe favorites are simulated in session storage; other writes return 403. All users, listings, inquiries, metrics and messages are fictional. Own-account sign-in is provided by Clerk without updating production roles.

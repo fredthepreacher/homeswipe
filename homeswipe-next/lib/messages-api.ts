@@ -1,3 +1,4 @@
+import {roleQuery} from "./executive-client";
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
     ...init,
@@ -71,11 +72,11 @@ export const messagesApi = {
 
 export const brokerMessagesApi = {
   async getConversations(): Promise<ConversationSummary[]> {
-    return apiFetch("/api/broker/conversations");
+    return apiFetch("/api/broker/conversations"+roleQuery());
   },
 
   async getMessages(conversationId: number): Promise<Message[]> {
-    return apiFetch(`/api/broker/conversations/${conversationId}/messages`);
+    return apiFetch(`/api/broker/conversations/${conversationId}/messages`+roleQuery());
   },
 
   async sendMessage(conversationId: number, content: string): Promise<Message> {

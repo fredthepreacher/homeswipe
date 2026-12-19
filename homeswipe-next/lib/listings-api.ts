@@ -1,25 +1,4 @@
-import type { Listing } from "./types";
-
-export type { Listing };
-
-async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, {
-    ...init,
-    headers: { "Content-Type": "application/json", ...((init?.headers as Record<string, string>) || {}) },
-  });
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new Error((body as any).error || `HTTP ${res.status}`);
-  }
-  return res.json() as Promise<T>;
-}
-
-export const listingsApi = {
-  getListings: () => apiFetch<Listing[]>("/api/listings"),
-  getSaved: () => apiFetch<Listing[]>("/api/saved"),
-  swipe: (id: number, direction: "left" | "right") =>
-    apiFetch<{ success: boolean; saved: boolean }>(`/api/listings/${id}/swipe`, {
-      method: "POST",
-      body: JSON.stringify({ direction }),
-    }),
-};
+import type {Listing} from "./types";
+export type {Listing};
+async function all():Promise<Listing[]>{const res=await fetch("/api/listings");if(!res.ok)throw new Error("Could not load demo properties.");const rows:Listing[]=await res.json();let swipes:Record<string,string>={};try{swipes=JSON.parse(sessionStorage.getItem("homeswipe-executive-swipes")||"{}");}catch{}return rows.map(l=>({...l,saved:swipes[l.id]?swipes[l.id]==="right":l.saved}));}
+export const listingsApi={getListings:all,getSaved:async()=>(await all()).filter(l=>l.saved),swipe:async(id:number,direction:"left"|"right")=>{let swipes:Record<string,string>={};try{swipes=JSON.parse(sessionStorage.getItem("homeswipe-executive-swipes")||"{}");}catch{}swipes[id]=direction;sessionStorage.setItem("homeswipe-executive-swipes",JSON.stringify(swipes));return {success:true,saved:direction==="right"};}};

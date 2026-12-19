@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useUser } from "@clerk/nextjs";
+import { useEffectiveRole } from "@/hooks/use-role";
 import { useRouter } from "next/navigation";
 import { brokerApi } from "@/lib/broker-api";
 import { formatPrice } from "@/lib/utils";
@@ -9,7 +9,7 @@ import { Building2, MessageSquare, Plus, TrendingUp, ChevronRight, MapPin } from
 import { motion } from "framer-motion";
 
 export default function BrokerDashboard() {
-  const { user } = useUser();
+  const role = useEffectiveRole();
   const router = useRouter();
   const [listings, setListings] = useState<any[]>([]);
   const [inquiries, setInquiries] = useState<any[]>([]);
@@ -39,8 +39,8 @@ export default function BrokerDashboard() {
     <div className="min-h-screen flex flex-col bg-background pb-24 overflow-y-auto">
       <header className="px-5 pt-7 pb-5 bg-card border-b border-border/40">
         <p className="text-sm text-muted-foreground mb-0.5">Good morning,</p>
-        <h1 className="text-2xl font-bold">{user?.firstName ?? user?.fullName ?? "Agent"} 👋</h1>
-        <p className="text-xs text-muted-foreground mt-1">Here&apos;s your portfolio overview</p>
+        <h1 className="text-2xl font-bold">{role === "landlord" ? "Demo Property Group" : "Demo Brokerage"} 👋</h1>
+        <p className="text-xs text-muted-foreground mt-1">{role === "landlord" ? "Landlord property portfolio" : "Broker listing portfolio"} · fictional sample data</p>
       </header>
 
       <main className="flex-1 px-5 pt-5 space-y-5">

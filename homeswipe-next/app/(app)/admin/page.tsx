@@ -140,14 +140,14 @@ export default function AdminOverview() {
       <header className="bg-gradient-to-br from-indigo-900 via-indigo-800 to-gray-900 px-5 pt-8 pb-5">
         <div className="flex items-center justify-between mb-1">
           <div>
-            <p className="text-indigo-300 text-xs font-bold uppercase tracking-widest">Admin Portal</p>
+            <p className="text-indigo-300 text-xs font-bold uppercase tracking-widest">Executive Preview</p>
             <h1 className="text-xl font-bold text-white">HomeSwipe Dashboard</h1>
           </div>
           <div className="w-10 h-10 rounded-2xl bg-indigo-500/30 flex items-center justify-center">
             <ShieldCheck className="w-5 h-5 text-indigo-300" />
           </div>
         </div>
-        <p className="text-indigo-300/70 text-xs">Welcome back, {user?.firstName ?? user?.fullName?.split(" ")[0] ?? "Admin"}</p>
+        <p className="text-indigo-300/70 text-xs">Fictional sample data · Welcome, {user?.firstName ?? user?.fullName?.split(" ")[0] ?? "Admin"}</p>
       </header>
 
       <div className="px-4 pt-4 space-y-5">
@@ -196,18 +196,18 @@ export default function AdminOverview() {
             ))}
           </div>
           <p className="text-[10px] text-gray-600 mt-2 text-center">
-            Tap a role to enter read-only preview · writes are intercepted
+            Switch between all three roles. No real customer information or administrator access.
           </p>
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-3">
             <div>
-              <h2 className="text-sm font-bold text-white">Live Activity Feed</h2>
+              <h2 className="text-sm font-bold text-white">Sample Activity Feed</h2>
               {lastFetch && (
                 <p className="text-[10px] text-gray-500 flex items-center gap-1 mt-0.5">
                   <Clock className="w-2.5 h-2.5" />
-                  Updated {timeAgo(lastFetch.toISOString())} · auto-refreshes every 15s
+                  Sample events · updated {timeAgo(lastFetch.toISOString())}
                 </p>
               )}
             </div>

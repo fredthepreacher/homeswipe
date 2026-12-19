@@ -1,11 +1,11 @@
 "use client";
 
-import { useUser, useClerk } from "@clerk/nextjs";
+import { useClerk } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
+import { useEffectiveRole } from "@/hooks/use-role";
 import { Building2, Briefcase, LogOut, Settings, Bell, Shield, ChevronRight, Hash, Map, FileText, MapPin } from "lucide-react";
 
 export default function BrokerProfile() {
-  const { user } = useUser();
   const { signOut } = useClerk();
   const router = useRouter();
 
@@ -13,12 +13,11 @@ export default function BrokerProfile() {
     signOut(() => router.push("/sign-in"));
   }
 
-  const meta = (user?.publicMetadata ?? {}) as Record<string, string | null | undefined>;
-  const role = (meta.role as string) ?? "broker";
-  const isBroker   = role === "broker";
-
-  const name = user?.fullName ?? user?.username ?? "Agent";
-  const contact = user?.primaryEmailAddress?.emailAddress ?? user?.primaryPhoneNumber?.phoneNumber ?? "";
+  const role=useEffectiveRole();
+  const isBroker=role==="broker";
+  const name=isBroker?"Demo Brokerage":"Demo Property Group";
+  const contact=isBroker?"broker@example.test":"landlord@example.test";
+  const meta:Record<string,string>={licenseState:"NY",brokerage:name,businessAddress:"Fictional Manhattan office",...(isBroker?{licenseId:"DEMO-0001"}:{})};
 
   const menuItems = [
     { icon: Settings, label: "Account Settings" },

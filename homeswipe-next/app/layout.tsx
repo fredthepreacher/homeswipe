@@ -5,7 +5,8 @@ import "./globals.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "HomeSwipe",
+  title: "HomeSwipe | Executive Preview",
+  robots: { index: false, follow: false },
   description: "Find your perfect home, one swipe at a time.",
 };
 

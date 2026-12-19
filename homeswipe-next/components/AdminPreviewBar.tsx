@@ -89,7 +89,7 @@ export function AdminPreviewBar() {
 
       <div className="px-3 pb-1.5 flex items-center gap-1">
         <span className="text-[10px] text-white/30 font-medium">
-          Read-only preview · writes are intercepted · logout will end session
+          Fictional demo · favorites saved in this tab only · live writes disabled
         </span>
       </div>
     </div>
